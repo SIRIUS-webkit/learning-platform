@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline Learning Platform</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Login Section (shown initially) -->
+    <div id="loginSection" class="login-container">
+      <div class="login-box">
+        <div class="login-header">
+          <h1>🎓 Offline Learning</h1>
+          <p>Welcome! Please sign in to continue</p>
+          <p class="login-hint">Teachers and Students can login here</p>
+        </div>
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Enter your username"
+              required
+              autocomplete="username"
+            />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+          <div
+            id="loginError"
+            class="error-message"
+            role="alert"
+            aria-live="polite"
+          ></div>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Dashboard (hidden initially, shown after login) -->
+    <div id="mainDashboard" class="dashboard hidden">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <h1>🎓 Offline Learning</h1>
+            <span id="roleDisplay" class="role-badge"></span>
+          </div>
+          <nav class="nav">
+            <button class="nav-btn hidden" id="uploadBtn" aria-label="Upload">
+              Upload
+            </button>
+            <button class="nav-btn" aria-label="Home">Home</button>
+            <button class="nav-btn" aria-label="Lessons">Lessons</button>
+            <button class="nav-btn" id="logoutBtn" aria-label="Logout">
+              Logout
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <h2>Welcome to Your Learning Adventure! 🌟</h2>
+          <p>
+            Discover amazing lessons and educational content designed just for
+            you. Explore, learn, and grow!
+          </p>
+        </div>
+      </section>
+
+      <!-- Upload Section (hidden by default) -->
+      <section id="uploadSection" class="upload-section hidden">
+        <div class="container">
+          <div class="upload-box">
+            <h2 class="upload-title">📤 Upload New Lecture</h2>
+            <form id="uploadForm" class="upload-form">
+              <div class="form-group">
+                <label for="lectureTitle">Lecture Title</label>
+                <input
+                  type="text"
+                  id="lectureTitle"
+                  name="title"
+                  placeholder="Enter lecture title (optional)"
+                />
+              </div>
+              <div class="form-group">
+                <label for="lectureFile">Select File</label>
+                <input
+                  type="file"
+                  id="lectureFile"
+                  name="file"
+                  accept=".pdf,.png,.jpg,.jpeg,.gif,.mp4,.avi,.mov,.mp3,.wav,.ogg"
+                  required
+                />
+                <small class="file-info"
+                  >Supported: PDF, Images, Videos, Audio (Max 100MB)</small
+                >
+              </div>
+              <div
+                id="uploadError"
+                class="error-message"
+                role="alert"
+                aria-live="polite"
+              ></div>
+              <div
+                id="uploadSuccess"
+                class="success-message hidden"
+                role="alert"
+                aria-live="polite"
+              ></div>
+              <div class="upload-actions">
+                <button type="submit" class="btn btn-primary">
+                  Upload File
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  id="cancelUploadBtn"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <div class="search-container">
+          <label for="searchInput" class="sr-only">Search lessons</label>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="🔍 Search for lessons..."
+            aria-label="Search lessons"
+          />
+        </div>
+      </section>
+
+      <!-- Lessons Section -->
+      <main class="lessons-section">
+        <div class="container">
+          <h2 class="section-title">Available Lessons</h2>
+          <div id="lessonsContainer" class="lessons-grid">
+            <!-- Lesson cards will be dynamically generated here -->
+          </div>
+          <div id="noResults" class="no-results hidden">
+            <p>No lessons found matching your search.</p>
+          </div>
+          <div id="loadingMessage" class="loading-message hidden">
+            <p>Loading lessons...</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Powered by Raspberry Pi Offline Learning</p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
